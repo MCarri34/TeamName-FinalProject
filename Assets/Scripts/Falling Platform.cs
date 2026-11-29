@@ -1,47 +1,61 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class FallingPlatform : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    Rigidbody2D rb;
-    void Start()
+    [SerializeField, Min(0f)] private float fallDelay = 3f;
+    [SerializeField] private float fallingGravity = 2f;
+
+    private Rigidbody2D rb;
+    private Vector3 initialPosition;
+    private Quaternion initialRotation;
+    private bool initialActive;
+    private bool initialized;
+    private bool triggered;
+
+    private void Awake() => CaptureInitialState();
+
+    // Called by the spawn manager for initially inactive platforms too.
+    public void CaptureInitialState()
     {
-        // The body is first Kinematic so the object cannot be moved by gravity
+        if (initialized) return;
+        initialized = true;
         rb = GetComponent<Rigidbody2D>();
+        initialPosition = transform.position;
+        initialRotation = transform.rotation;
+        initialActive = gameObject.activeSelf;
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        //checks if the collision is with player and plays the Coroutine
-        Debug.Log(collision.gameObject.name);
-        if (collision.gameObject.CompareTag("Player"))
-        {
+        if (!triggered && collision.gameObject.CompareTag("Player"))
             StartCoroutine(Falling());
-        }
-        
     }
 
-    //waits 3 seconds before changing the body type to dynamic so that the body can start falling
     public IEnumerator Falling()
     {
-        Debug.Log("Started falling coroutine");
-        yield return new WaitForSeconds(3f);
-        Debug.Log("Gravity enabled");
+        if (triggered) yield break;
+        triggered = true;
+        yield return new WaitForSeconds(fallDelay);
         rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.gravityScale = 2f;
-        Debug.Log(rb.gravityScale);
-
+        rb.gravityScale = fallingGravity;
     }
 
-
+    public void ResetPlatform()
+    {
+        CaptureInitialState();
+        StopAllCoroutines();
+        triggered = false;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
+        transform.SetPositionAndRotation(initialPosition, initialRotation);
+        rb.position = initialPosition;
+        rb.rotation = initialRotation.eulerAngles.z;
+        gameObject.SetActive(initialActive);
+    }
 }

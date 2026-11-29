@@ -8,6 +8,8 @@ public class GlassBreakEvent : MonoBehaviour
 
     [Header("Trail")]
     public ParticleSystem fallingTrail;
+    [Tooltip("World-space height offset of the speed-line emission area above the player.")]
+    public float fallingTrailWorldOffsetY = 0.45f;
 
     [Header("Audio")]
     public AudioSource sfxSource;
@@ -24,6 +26,20 @@ public class GlassBreakEvent : MonoBehaviour
     public float burstSpeed = 1.8f;
     public float slowSpeed = 0.15f;
     public float normalSpeed = 1.0f;
+
+    private void LateUpdate()
+    {
+        UpdateFallingTrailPosition();
+    }
+
+    private void UpdateFallingTrailPosition()
+    {
+        if (fallingTrail != null && fallingTrail.transform != transform)
+        {
+            fallingTrail.transform.position =
+                transform.position + Vector3.up * fallingTrailWorldOffsetY;
+        }
+    }
 
     public void BreakGlass()
     {
@@ -53,6 +69,7 @@ public class GlassBreakEvent : MonoBehaviour
 
     public void StartFallingTrail()
     {
+        UpdateFallingTrailPosition();
         if (fallingTrail != null && !fallingTrail.isPlaying)
             fallingTrail.Play();
 
@@ -69,6 +86,10 @@ public class GlassBreakEvent : MonoBehaviour
 
     public void StopFallingSound()
     {
+        // The impact ends the simulated fall as well as its wind sound.
+        if (fallingTrail != null)
+            fallingTrail.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
         if (windSource != null)
             windSource.Stop();
     }
