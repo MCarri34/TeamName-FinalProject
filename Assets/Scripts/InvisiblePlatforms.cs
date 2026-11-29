@@ -2,71 +2,49 @@ using UnityEngine;
 
 public class InvisiblePlatforms : MonoBehaviour
 {
-    // Player reference and distance to reveal the platform
-    public Transform player;
-    public float revealDistance = 3f;
-
     private SpriteRenderer platformRenderer;
 
-    // Check if the platform has been touched
-    private bool hasBeenTouched = false;
+    // Particle effect when the player touches the platform
+    [SerializeField] private ParticleSystem revealParticle;
 
-    // Check if the entire level is being revealed
-    private bool showingOverview = false;
-
-    void Start()
+    void Awake()
     {
-        // Get the renderer and hide the platform
+        // Get the platform's SpriteRenderer
         platformRenderer = GetComponent<SpriteRenderer>();
-        platformRenderer.enabled = false;
+
+        // Keep the renderer enabled
+        platformRenderer.enabled = true;
+
+        // Only show the platform inside the player's mask
+        SetOverview(false);
     }
 
-    void Update()
-    {
-        // Skip distance checks during the level reveal
-        if (showingOverview || player == null || hasBeenTouched)
-            return;
-
-        // Check the distance between the player and platform
-        float distance = Vector2.Distance(
-            player.position, transform.position
-        );
-
-        // Reveal the platform when the player is nearby
-        platformRenderer.enabled = distance <= revealDistance;
-    }
-
-    // Called by the special platform
+    // Called when entering or leaving the reveal area
     public void SetOverview(bool show)
     {
-        showingOverview = show;
-
-        // Show or hide the platform
-        platformRenderer.enabled = show;
-
-        // After the reveal, keep it hidden until touched
-        if (!show)
+        if (show)
         {
-            hasBeenTouched = true;
+            // Show the entire platform
+            platformRenderer.maskInteraction =
+                SpriteMaskInteraction.None;
+        }
+        else
+        {
+            // Only show the area surrounding the player
+            platformRenderer.maskInteraction =
+                SpriteMaskInteraction.VisibleInsideMask;
         }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        // Reveal the platform when the player lands on it
+        // Play particles when the player touches the platform
         if (collision.gameObject.CompareTag("Player"))
         {
-            hasBeenTouched = true;
-            platformRenderer.enabled = true;
-        }
-    }
-
-    void OnCollisionExit2D(Collision2D collision)
-    {
-        // Hide the platform when the player leaves it
-        if (collision.gameObject.CompareTag("Player") && !showingOverview)
-        {
-            platformRenderer.enabled = false;
+            if (revealParticle != null)
+            {
+                revealParticle.Play(true);
+            }
         }
     }
 }
