@@ -47,7 +47,7 @@ public class PlayerMovement : MonoBehaviour
     private GameObject currentGround;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
@@ -55,6 +55,19 @@ public class PlayerMovement : MonoBehaviour
         {
             doubleJumpIcon.SetActive(false);
         }
+    }
+
+    public void ResetForRespawn()
+    {
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        movement = Vector2.zero;
+        isGrounded = false;
+        currentGround = null;
+        currentState = PlayerState.Idle;
+        previousState = PlayerState.Idle;
+        doubleJumpAvailable = hasDoubleJumpPowerUp;
     }
 
     // Update is called once per frame

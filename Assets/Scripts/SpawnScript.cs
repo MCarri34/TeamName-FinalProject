@@ -1,75 +1,128 @@
 using System.Collections;
 using UnityEngine;
 
+// One manager per gameplay scene; references must not survive scene changes.
 public class SpawnScript : MonoBehaviour
 {
-
     public static SpawnScript Instance { get; private set; }
 
-    [SerializeField] PlayerMovement playerObj;
-    [SerializeField] ParticleSystem spawnParticle;
-    [SerializeField] ParticleSystem spawnParticleBurst;
+    [SerializeField] private PlayerMovement playerObj;
+    [SerializeField] private ParticleSystem spawnParticle;
+    [SerializeField] private ParticleSystem spawnParticleBurst;
+    [SerializeField, Min(0f)] private float respawnDelay = 0.5f;
+    [SerializeField, Min(0f)] private float maxParticleWait = 3f;
 
-    GameObject player;
-
-    bool playerSpawned = false;
+    private Vector3 respawnPosition;
+    private Coroutine respawnRoutine;
+    private bool isRespawning;
+    private FallingPlatform[] fallingPlatforms;
+    public Checkpoint ActiveCheckpoint { get; private set; }
 
     private void Awake()
     {
-        // Destroy duplicate instances if one already exists
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
+            Debug.LogError("Only one SpawnScript is allowed in a gameplay scene.", this);
+            enabled = false;
             return;
         }
-
         Instance = this;
-
-        // Optional: Keep this object alive when loading new scenes
-        DontDestroyOnLoad(gameObject);
+        respawnPosition = transform.position;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        player = playerObj.gameObject;
-        player.transform.position = transform.position;
-        player.SetActive(false);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if (!playerSpawned)
+        // Cache before gameplay so disabled platforms can also be restored on death.
+        fallingPlatforms = FindObjectsByType<FallingPlatform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var platform in fallingPlatforms)
         {
-            if (spawnParticle.isStopped == true)
-            {
-                playerSpawned = true;
-                spawnParticleBurst.Play(true);
-                SpawnPlayer();
-            }
-
+            if (platform.gameObject.scene == gameObject.scene)
+                platform.CaptureInitialState();
         }
+        if (playerObj == null)
+        {
+            Debug.LogError("Assign the scene's PlayerMovement to SpawnScript.", this);
+            return;
+        }
+        BeginRespawn(0f);
     }
 
-    public void SpawnPlayer()
+    public bool IsPlayer(Collider2D other)
     {
-        // do something here, probably teleport player when they fall instead of instantiating a new one
-        player.transform.position = transform.position;
-        player.SetActive(true);
+        return playerObj != null && other.GetComponentInParent<PlayerMovement>() == playerObj;
+    }
+
+    public bool SetCheckpoint(Checkpoint checkpoint, Vector3 position)
+    {
+        if (checkpoint == null || checkpoint == ActiveCheckpoint || isRespawning)
+            return false;
+        if (ActiveCheckpoint != null) ActiveCheckpoint.SetActiveVisual(false);
+        ActiveCheckpoint = checkpoint;
+        respawnPosition = position;
+        checkpoint.SetActiveVisual(true);
+        return true;
     }
 
     public void KillPlayer()
     {
-        player.transform.position = transform.position;
-        player.SetActive(false);
-        StartCoroutine(spawnDelay());
+        if (playerObj != null && !isRespawning) BeginRespawn(respawnDelay);
     }
 
-    IEnumerator spawnDelay()
+    private void BeginRespawn(float delay)
     {
-        yield return new WaitForSeconds(0.5f);
-        playerSpawned = false;
-        spawnParticle.Play(true);
+        isRespawning = true;
+        playerObj.ResetForRespawn();
+        playerObj.gameObject.SetActive(false);
+        if (fallingPlatforms != null)
+        {
+            foreach (var platform in fallingPlatforms)
+            {
+                if (platform != null && platform.gameObject.scene == gameObject.scene)
+                    platform.ResetPlatform();
+            }
+        }
+        respawnRoutine = StartCoroutine(RespawnAfterDelay(delay));
+    }
+
+    private IEnumerator RespawnAfterDelay(float delay)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        if (spawnParticle != null)
+        {
+            spawnParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            spawnParticle.transform.position = respawnPosition;
+            spawnParticle.Play(true);
+            float elapsed = 0f;
+            while (spawnParticle != null && spawnParticle.IsAlive(true) && elapsed < maxParticleWait)
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+            if (spawnParticle != null)
+                spawnParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+        respawnRoutine = null;
+        SpawnPlayer();
+    }
+
+    public void SpawnPlayer()
+    {
+        if (playerObj == null) return;
+        if (respawnRoutine != null) StopCoroutine(respawnRoutine);
+        respawnRoutine = null;
+        playerObj.transform.position = respawnPosition;
+        playerObj.ResetForRespawn();
+        playerObj.gameObject.SetActive(true);
+        isRespawning = false;
+        if (spawnParticleBurst != null)
+        {
+            spawnParticleBurst.transform.position = respawnPosition;
+            spawnParticleBurst.Play(true);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 }

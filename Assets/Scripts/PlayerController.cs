@@ -141,9 +141,16 @@ public class PlayerController : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
+        // Configured scene goals own progression; retain the old Test scene behavior otherwise.
+        GoalPlatform sceneGoal = other.GetComponentInParent<GoalPlatform>();
+        if (sceneGoal != null)
+        {
+            sceneGoal.ReachGoal();
+            return;
+        }
         if (other.gameObject.layer == LayerMask.NameToLayer("Goal"))
         {
-            gameManager.NextLevel();
+            if (gameManager != null) gameManager.NextLevel();
         }
     }
     void OnCollisionStay2D(Collision2D collision)

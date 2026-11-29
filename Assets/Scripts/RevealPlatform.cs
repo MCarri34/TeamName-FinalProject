@@ -7,8 +7,8 @@ public class RevealPlatform : MonoBehaviour
     public CameraFollow cameraFollow;
     [SerializeField] ParticleSystem revealParticleSystem;
 
-    // Automatically find the invisible platforms
-    private InvisiblePlatforms[] hiddenPlatforms;
+    // Existing scene assignments are preserved; discover platforms if the list is empty.
+    public InvisiblePlatforms[] hiddenPlatforms;
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -31,7 +31,8 @@ public class RevealPlatform : MonoBehaviour
         isRevealing = true;
 
         // Automatically find all active invisible platforms
-        hiddenPlatforms = FindObjectsByType<InvisiblePlatforms>();
+        if (hiddenPlatforms == null || hiddenPlatforms.Length == 0)
+            hiddenPlatforms = FindObjectsByType<InvisiblePlatforms>(FindObjectsSortMode.None);
 
         // Tell the camera to zoom out
         if (cameraFollow != null)
@@ -42,9 +43,13 @@ public class RevealPlatform : MonoBehaviour
         // Reveal all invisible platforms
         foreach (InvisiblePlatforms platform in hiddenPlatforms)
         {
-            platform.SetOverview(true);
+            if (platform != null)
+                platform.SetOverview(true);
         }
-        revealParticleSystem.Play(true);
+        if (revealParticleSystem != null)
+        {
+            revealParticleSystem.Play(true);
+        }
 
         // Show how many platforms were found
         Debug.Log("Found " + hiddenPlatforms.Length + " invisible platforms");
@@ -78,15 +83,28 @@ public class RevealPlatform : MonoBehaviour
                     platform.SetOverview(false);
             }
         }
-        revealParticleSystem.Play(false);
-        revealParticleSystem.Stop();
-        revealParticleSystem.Clear();
+        // Trigger exits can occur while scene objects are being destroyed.
+        if (revealParticleSystem != null)
+        {
+            revealParticleSystem.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
 
         // Play the exit sound
         if (audioSource != null && exitSound != null)
         {
             audioSource.PlayOneShot(exitSound, exitVolume);
         }
+    }
+
+    // Support older Cliff scenes that use solid colliders as well as newer trigger areas.
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player")) BeginReveal();
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player")) EndReveal();
     }
 
     void OnTriggerEnter2D(Collider2D other)

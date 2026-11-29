@@ -1,70 +1,123 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class FallingPlatform : MonoBehaviour
 {
-    [SerializeField] ParticleSystem revealParticle;
-        
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    Rigidbody2D rb;
-    
-    SpriteRenderer sprite;
+    [SerializeField, Min(0f)] private float fallDelay = 3f;
+    [SerializeField] private float fallingGravity = 2f;
+    [SerializeField] private ParticleSystem revealParticle;
 
-    void Start()
+    private Rigidbody2D rb;
+    private SpriteRenderer sprite;
+
+    private Vector3 initialPosition;
+    private Quaternion initialRotation;
+    private Color initialColor;
+    private bool initialActive;
+    private bool initialized;
+    private bool triggered;
+
+    private void Awake()
     {
-        // The body is first Kinematic so the object cannot be moved by gravity
+        CaptureInitialState();
+    }
+
+    public void CaptureInitialState()
+    {
+        if (initialized) return;
+
         rb = GetComponent<Rigidbody2D>();
+        sprite = GetComponent<SpriteRenderer>();
+
+        initialPosition = transform.position;
+        initialRotation = transform.rotation;
+        initialActive = gameObject.activeSelf;
+
+        if (sprite != null)
+            initialColor = sprite.color;
+
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
 
-        sprite = GetComponent<SpriteRenderer>();
-        //revealParticle.Play(false);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        initialized = true;
     }
 
     public void OnCollisionEnter2D(Collision2D collision)
     {
-        //checks if the collision is with player and plays the Coroutine
-        Debug.Log(collision.gameObject.name);
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            revealParticle.Play(true);
+        if (!triggered && collision.gameObject.CompareTag("Player"))
             StartCoroutine(Falling());
-        }
-        
     }
 
-    //waits 3 seconds before changing the body type to dynamic so that the body can start falling
     public IEnumerator Falling()
     {
-        Debug.Log("Started falling coroutine");
-        Color currCol = sprite.color;
+        CaptureInitialState();
 
-        while(currCol.a != 0f)
+        if (triggered) yield break;
+        triggered = true;
+
+        if (revealParticle != null)
+            revealParticle.Play(true);
+
+        float elapsed = 0f;
+
+        while (elapsed < fallDelay)
         {
-            if (currCol.a <= 0.2f)
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Clamp01(elapsed / fallDelay);
+
+            if (sprite != null)
             {
-                break;
+                Color color = initialColor;
+                color.a = Mathf.Lerp(
+                    initialColor.a,
+                    initialColor.a * 0.2f,
+                    progress
+                );
+                sprite.color = color;
             }
-            currCol.a -= 0.1f;
-            sprite.color = currCol;
-            yield return new WaitForSeconds(0.25f);
+
+            yield return null;
         }
 
-        yield return new WaitForSeconds(0.1f);
-        revealParticle.Play(false);
-        Debug.Log("Gravity enabled");
-        rb.bodyType = RigidbodyType2D.Dynamic;
-        rb.gravityScale = 2f;
-        Debug.Log(rb.gravityScale);
+        if (revealParticle != null)
+        {
+            revealParticle.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmitting
+            );
+        }
 
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = fallingGravity;
     }
 
+    public void ResetPlatform()
+    {
+        CaptureInitialState();
+        StopAllCoroutines();
+        triggered = false;
 
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
+
+        transform.SetPositionAndRotation(initialPosition, initialRotation);
+        rb.position = initialPosition;
+        rb.rotation = initialRotation.eulerAngles.z;
+
+        if (sprite != null)
+            sprite.color = initialColor;
+
+        if (revealParticle != null)
+        {
+            revealParticle.Stop(
+                true,
+                ParticleSystemStopBehavior.StopEmittingAndClear
+            );
+        }
+
+        gameObject.SetActive(initialActive);
+    }
 }
