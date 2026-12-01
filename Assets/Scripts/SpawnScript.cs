@@ -99,6 +99,7 @@ public class SpawnScript : MonoBehaviour
         {
             spawnParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             spawnParticle.transform.position = respawnPosition;
+            playerObj.transform.position = respawnPosition;
             spawnParticle.Play(true);
             float elapsed = 0f;
             while (spawnParticle != null && spawnParticle.IsAlive(true) && elapsed < maxParticleWait)

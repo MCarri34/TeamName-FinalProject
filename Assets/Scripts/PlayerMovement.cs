@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private PlayerAudio playerAudio;
     [SerializeField] private GameObject doubleJumpIcon;
+    [SerializeField] private ParticleSystem jumpParticle;
+    [SerializeField] private Transform jumpParticleSpawn;
     public enum PlayerState
     {
         Idle,
@@ -106,6 +108,7 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
                 rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+                spawnJumpParticle();
 
                 isGrounded = false;
                 jumped = true;
@@ -116,7 +119,8 @@ public class PlayerMovement : MonoBehaviour
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
                 rb.AddForce(Vector2.up * doubleJumpForce, ForceMode2D.Impulse);
-
+                spawnJumpParticle();
+                
                 //One time only extra jump
                 doubleJumpAvailable = false;
 
@@ -241,5 +245,10 @@ public class PlayerMovement : MonoBehaviour
         {
             doubleJumpIcon.SetActive(false);
         }
+    }
+
+    private void spawnJumpParticle(){
+        ParticleSystem newJumpParticle = Instantiate(jumpParticle, jumpParticleSpawn.position, jumpParticle.transform.rotation);
+        newJumpParticle.Play(true);
     }
 }

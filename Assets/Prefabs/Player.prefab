@@ -1,5 +1,67 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &976341566163044390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 418262558870533946}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &418262558870533946
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 976341566163044390}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.39661542, y: -0.93283784, z: 0}
+  m_LocalScale: {x: 2.197919, y: 2.0104275, z: 2.168727}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8777677258858752065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1361601110569117524
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3202203130601800271}
+  m_Layer: 0
+  m_Name: Jump Particle Spawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3202203130601800271
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361601110569117524}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.18, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8777677258858752065}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3542640259688283860
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,6 +268,9 @@ Transform:
   m_Children:
   - {fileID: 2517348560603823878}
   - {fileID: 8930239087359397359}
+  - {fileID: 418262558870533946}
+  - {fileID: 3202203130601800271}
+  - {fileID: 9221298332656891239}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5003802341069703913
@@ -354,8 +419,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   playerAudio: {fileID: 69299979033624292}
+  doubleJumpIcon: {fileID: 0}
+  jumpParticle: {fileID: 9034241030711436612}
+  jumpParticleSpawn: {fileID: 3202203130601800271}
   moveSpeed: 5
   jumpForce: 7
+  doubleJumpForce: 10
 --- !u!114 &69299979033624292
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,6 +441,7 @@ MonoBehaviour:
   jumpStartClip: {fileID: 0}
   landClip: {fileID: 8300000, guid: 01206dfc1cb7f7a4195144091d6a27f9, type: 3}
   SoundSource: {fileID: 2299965679336490736}
+  jumpSource: {fileID: 0}
   walkingVolume: 0.5
   jumpVolume: 0.7
   landVolume: 1
@@ -472,3 +542,74 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1001 &4540260490530142943
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8777677258858752065}
+    m_Modifications:
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4783434709451038619, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: EmissionModule.m_Bursts.Array.data[0].countCurve.scalar
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6835147955766627308, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+      propertyPath: m_Name
+      value: Jump Particle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+--- !u!198 &9034241030711436612 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4783434709451038619, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+  m_PrefabInstance: {fileID: 4540260490530142943}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9221298332656891239 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4682229749238484920, guid: e9e66adc2cc0b684097b67c58e2ac96c, type: 3}
+  m_PrefabInstance: {fileID: 4540260490530142943}
+  m_PrefabAsset: {fileID: 0}
