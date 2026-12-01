@@ -207,15 +207,12 @@ public class PlayerMovement : MonoBehaviour
     //Activate double jump power up
      public void ActivateDoubleJump()
     {
-        if (!hasDoubleJumpPowerUp)
-        {
-            hasDoubleJumpPowerUp = true;
-            doubleJumpAvailable = true;
+        hasDoubleJumpPowerUp = true;
+        doubleJumpAvailable = true;
             
-            if (doubleJumpIcon != null)
-            {
-                doubleJumpIcon.SetActive(true);
-            }
+        if (doubleJumpIcon != null)
+        {
+        doubleJumpIcon.SetActive(true);
         }
     }
 
@@ -226,8 +223,19 @@ public class PlayerMovement : MonoBehaviour
         {
             ActivateDoubleJump();
 
-            //Remove collected power up
-            Destroy(other.gameObject);
+        //Hide power up
+        other.gameObject.SetActive(false);
+        }
+    }
+
+    public void ResetDoubleJump()
+    {
+        hasDoubleJumpPowerUp = false;
+        doubleJumpAvailable = false;
+
+        if (doubleJumpIcon != null)
+        {
+            doubleJumpIcon.SetActive(false);
         }
     }
 }
