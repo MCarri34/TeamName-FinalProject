@@ -227,8 +227,19 @@ public class PlayerMovement : MonoBehaviour
         {
             ActivateDoubleJump();
 
-            //Remove collected power up
-            Destroy(other.gameObject);
+        //Hide power up
+        other.gameObject.SetActive(false);
+        }
+    }
+
+    public void ResetDoubleJump()
+    {
+        hasDoubleJumpPowerUp = false;
+        doubleJumpAvailable = false;
+
+        if (doubleJumpIcon != null)
+        {
+            doubleJumpIcon.SetActive(false);
         }
     }
 }
