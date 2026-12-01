@@ -27,8 +27,7 @@ public class GoalPlatform : MonoBehaviour
 
     private bool IsPlayer(Collider2D other)
     {
-        return other.CompareTag("Player") || other.GetComponentInParent<PlayerMovement>() != null
-            || other.GetComponentInParent<PlayerController>() != null;
+        return other.CompareTag("Player") || other.GetComponentInParent<PlayerMovement>() != null;
     }
 
     public void ReachGoal()

@@ -8,6 +8,12 @@ public class FallingPlatform : MonoBehaviour
     [SerializeField] private float fallingGravity = 2f;
     [SerializeField] private ParticleSystem revealParticle;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [Tooltip("Played once when the delay ends and the platform starts falling.")]
+    [SerializeField] private AudioClip fallSound;
+    [SerializeField, Range(0f, 1f)] private float fallVolume = 1f;
+
     private Rigidbody2D rb;
     private SpriteRenderer sprite;
 
@@ -90,6 +96,8 @@ public class FallingPlatform : MonoBehaviour
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = fallingGravity;
+        if (audioSource != null && fallSound != null)
+            audioSource.PlayOneShot(fallSound, fallVolume);
     }
 
     public void ResetPlatform()

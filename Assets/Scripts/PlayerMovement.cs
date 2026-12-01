@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    //public GameManager gameManager;
     [SerializeField] private PlayerAudio playerAudio;
     [SerializeField] private GameObject doubleJumpIcon;
     public enum PlayerState
@@ -50,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (playerAudio == null) playerAudio = GetComponent<PlayerAudio>();
 
         if (doubleJumpIcon != null)
         {
@@ -129,6 +129,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        if (jumped && playerAudio != null) playerAudio.PlayJump();
         UpdateState(jumped);
     }
 
@@ -207,12 +208,15 @@ public class PlayerMovement : MonoBehaviour
     //Activate double jump power up
      public void ActivateDoubleJump()
     {
-        hasDoubleJumpPowerUp = true;
-        doubleJumpAvailable = true;
-            
-        if (doubleJumpIcon != null)
+        if (!hasDoubleJumpPowerUp)
         {
-        doubleJumpIcon.SetActive(true);
+            hasDoubleJumpPowerUp = true;
+            doubleJumpAvailable = true;
+
+            if (doubleJumpIcon != null)
+            {
+                doubleJumpIcon.SetActive(true);
+            }
         }
     }
 

@@ -12,10 +12,18 @@ public class SpawnScript : MonoBehaviour
     [SerializeField, Min(0f)] private float respawnDelay = 0.5f;
     [SerializeField, Min(0f)] private float maxParticleWait = 3f;
 
+    [Header("Spawn Audio")]
+    [Tooltip("Use an active source on the spawn manager. If missing or disabled, a local source is used automatically.")]
+    [SerializeField] private AudioSource spawnAudioSource;
+    [Tooltip("Played when the spawn animation starts after the respawn delay, including the initial spawn.")]
+    [SerializeField] private AudioClip spawnSound;
+    [SerializeField, Range(0f, 1f)] private float spawnVolume = 1f;
+
     private Vector3 respawnPosition;
     private Coroutine respawnRoutine;
     private bool isRespawning;
     private FallingPlatform[] fallingPlatforms;
+    private AudioSource fallbackSpawnAudioSource;
     public Checkpoint ActiveCheckpoint { get; private set; }
 
     private void Awake()
@@ -33,7 +41,7 @@ public class SpawnScript : MonoBehaviour
     private void Start()
     {
         // Cache before gameplay so disabled platforms can also be restored on death.
-        fallingPlatforms = FindObjectsByType<FallingPlatform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        fallingPlatforms = FindObjectsByType<FallingPlatform>(FindObjectsInactive.Include);
         foreach (var platform in fallingPlatforms)
         {
             if (platform.gameObject.scene == gameObject.scene)
@@ -56,7 +64,6 @@ public class SpawnScript : MonoBehaviour
     {
         if (checkpoint == null || checkpoint == ActiveCheckpoint || isRespawning)
             return false;
-        if (ActiveCheckpoint != null) ActiveCheckpoint.SetActiveVisual(false);
         ActiveCheckpoint = checkpoint;
         respawnPosition = position;
         checkpoint.SetActiveVisual(true);
@@ -87,6 +94,7 @@ public class SpawnScript : MonoBehaviour
     private IEnumerator RespawnAfterDelay(float delay)
     {
         if (delay > 0f) yield return new WaitForSeconds(delay);
+        PlaySpawnSound();
         if (spawnParticle != null)
         {
             spawnParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -103,6 +111,29 @@ public class SpawnScript : MonoBehaviour
         }
         respawnRoutine = null;
         SpawnPlayer();
+    }
+
+    private void PlaySpawnSound()
+    {
+        if (spawnSound == null) return;
+
+        var source = spawnAudioSource;
+        // The player is deliberately inactive during this animation. Never enable
+        // it just to play audio; use a source on the running spawn manager instead.
+        if (source == null || !source.isActiveAndEnabled)
+        {
+            if (fallbackSpawnAudioSource == null)
+            {
+                fallbackSpawnAudioSource = gameObject.AddComponent<AudioSource>();
+                fallbackSpawnAudioSource.playOnAwake = false;
+                fallbackSpawnAudioSource.spatialBlend = 0f;
+            }
+            fallbackSpawnAudioSource.enabled = true;
+            fallbackSpawnAudioSource.outputAudioMixerGroup =
+                source != null ? source.outputAudioMixerGroup : null;
+            source = fallbackSpawnAudioSource;
+        }
+        source.PlayOneShot(spawnSound, spawnVolume);
     }
 
     public void SpawnPlayer()
