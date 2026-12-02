@@ -31,7 +31,6 @@ public class RevealPlatform : MonoBehaviour
         isRevealing = true;
 
         // Automatically find all active invisible platforms
-        if (hiddenPlatforms == null || hiddenPlatforms.Length == 0)
             hiddenPlatforms = FindObjectsByType<InvisiblePlatforms>();
 
         // Tell the camera to zoom out

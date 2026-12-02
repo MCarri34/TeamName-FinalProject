@@ -66,7 +66,11 @@ MonoBehaviour:
     m_Localized: Return To Menu
     m_Metadata:
       m_Items: []
-  - m_Id: 38343756480512
+  - m_Id: 155127404679168
+    m_Localized: 'Lives: 3'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 153424005550080
     m_Localized: Nice Try...
     m_Metadata:
       m_Items: []

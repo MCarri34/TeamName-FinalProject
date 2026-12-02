@@ -18,10 +18,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
-  - m_Id: 38343756480512
-    m_Localized: "\u3088\u304F\u9811\u5F35\u3063\u305F..."
-    m_Metadata:
-      m_Items: []
   - m_Id: 19554727993344
     m_Localized: "\u30E1\u30CB\u30E5\u30FC\u3078\u623B\u308B"
     m_Metadata:
@@ -68,6 +64,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 38914634809344
     m_Localized: "\u30E1\u30CB\u30E5\u30FC\u3078\u623B\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 153424005550080
+    m_Localized: "\u3088\u304F\u9811\u5F35\u3063\u305F..."
     m_Metadata:
       m_Items: []
   references:
