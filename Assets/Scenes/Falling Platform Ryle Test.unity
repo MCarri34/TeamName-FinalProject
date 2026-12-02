@@ -151,11 +151,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1598221691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -910, y: -490}
   m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &12721839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevealItem
   duration: 3
-  remainingUses: 3
+  remainingUses: 1
   useButton: {fileID: 886060921}
   countText: {fileID: 1941665253}
 --- !u!114 &12721840
@@ -1463,11 +1463,11 @@ RectTransform:
   - {fileID: 1941665252}
   m_Father: {fileID: 1598221691}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 662.70215, y: 312.9}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -44, y: -31}
   m_SizeDelta: {x: 65, y: 40}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &886060921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1544,7 +1544,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1863534887467120907, guid: 7640275ce356b4d438f31d7fc61b51f3, type: 3}
+  m_Sprite: {fileID: -1863534887467120907, guid: 6bf4a10727949964b905ceec3a6f62e5, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5248,7 +5248,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1459111598730065402, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7.171366
+      value: 9.2123375
       objectReference: {fileID: 0}
     - target: {fileID: 1459111598730065402, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: m_LocalScale.y
@@ -5260,7 +5260,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1459111598730065402, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 33.964912
+      value: 34.9854
       objectReference: {fileID: 0}
     - target: {fileID: 1459111598730065402, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: m_LocalPosition.y
