@@ -69,7 +69,7 @@ public class PlayerMovement : MonoBehaviour
         currentGround = null;
         currentState = PlayerState.Idle;
         previousState = PlayerState.Idle;
-        doubleJumpAvailable = hasDoubleJumpPowerUp;
+        ResetDoubleJump();
     }
 
     // Update is called once per frame
@@ -212,8 +212,6 @@ public class PlayerMovement : MonoBehaviour
     //Activate double jump power up
      public void ActivateDoubleJump()
     {
-        if (!hasDoubleJumpPowerUp)
-        {
             hasDoubleJumpPowerUp = true;
             doubleJumpAvailable = true;
 
@@ -221,7 +219,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 doubleJumpIcon.SetActive(true);
             }
-        }
     }
 
     //Detect power up
