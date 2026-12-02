@@ -27,4 +27,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Falling Platform Ryle Test.unity
     guid: 96bb1d5c282d7ffc0a81f5e006c5cde5
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 96db71f5a98762f4ca9ee6d46538b732, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 0a8940e48b75a8f4ab3b9ce311a50671, type: 2}
