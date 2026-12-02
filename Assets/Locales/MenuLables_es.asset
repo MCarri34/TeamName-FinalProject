@@ -66,10 +66,6 @@ MonoBehaviour:
     m_Localized: "Regresar al men\xFA"
     m_Metadata:
       m_Items: []
-  - m_Id: 155127404679168
-    m_Localized: 'Vidas: 3'
-    m_Metadata:
-      m_Items: []
   - m_Id: 153424005550080
     m_Localized: Buen intento...
     m_Metadata:
