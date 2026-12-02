@@ -3,11 +3,18 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Settings;
+using UnityEngine.UI;
 
 public class OptionsMenu : MonoBehaviour
 {
     [SerializeField] private GameObject optionsCanvas;
     [SerializeField] private TMP_Dropdown languageDropdown;
+    [SerializeField] private GameObject creditsCanvas;
+
+    private void Awake()
+    {
+        CloseCredits();
+    }
 
     private const string LanguageKey = "SelectedLanguage";
 
@@ -51,6 +58,7 @@ public class OptionsMenu : MonoBehaviour
 
     public void OpenOptions()
     {
+        CloseCredits();
         RefreshDropdown();
         optionsCanvas.SetActive(true);
     }
@@ -58,6 +66,28 @@ public class OptionsMenu : MonoBehaviour
     public void CloseOptions()
     {
         optionsCanvas.SetActive(false);
+    }
+
+    public void OpenCredits()
+    {
+        if (creditsCanvas == null) return;
+
+        CloseOptions();
+        creditsCanvas.SetActive(true);
+
+        var scrollRect = creditsCanvas.GetComponentInChildren<ScrollRect>();
+        if (scrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            scrollRect.StopMovement();
+            scrollRect.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    public void CloseCredits()
+    {
+        if (creditsCanvas != null)
+            creditsCanvas.SetActive(false);
     }
 
     private void RefreshDropdown()
@@ -75,14 +105,11 @@ public class OptionsMenu : MonoBehaviour
 
     private void ChangeLanguage(int index)
     {
-        if (index < 0 || index >= languageCodes.Length)
-            return;
+        if (index < 0 || index >= languageCodes.Length) return;
 
-        var locale = LocalizationSettings.AvailableLocales
-            .GetLocale(languageCodes[index]);
+        var locale = LocalizationSettings.AvailableLocales.GetLocale(languageCodes[index]);
 
-        if (locale == null)
-            return;
+        if (locale == null) return;
 
         LocalizationSettings.SelectedLocale = locale;
 
@@ -92,7 +119,6 @@ public class OptionsMenu : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (languageDropdown != null)
-            languageDropdown.onValueChanged.RemoveListener(ChangeLanguage);
+        if (languageDropdown != null) languageDropdown.onValueChanged.RemoveListener(ChangeLanguage);
     }
 }
