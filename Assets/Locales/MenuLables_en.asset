@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 850dbcf5363b4e442a54fec4bcfc8776, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 3667792732932014089
   m_TableData:
   - m_Id: 26069540864
     m_Localized: Start
@@ -70,6 +71,17 @@ MonoBehaviour:
     m_Localized: Nice Try...
     m_Metadata:
       m_Items: []
+  - m_Id: 155127404679168
+    m_Localized: 'Lives: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 3667792732932014089
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3667792732932014089
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 155127404679168

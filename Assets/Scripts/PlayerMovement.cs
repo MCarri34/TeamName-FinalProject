@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.Localization.Components;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -97,13 +98,27 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
     public void UpdateLivesText()
     {
         if (livesText != null)
         {
-            livesText.text = "Lives: " + currentLives.ToString();
+            // Get the localization component from the lives text
+            LocalizeStringEvent livesLocalization =
+                livesText.GetComponent<LocalizeStringEvent>();
+
+            if (livesLocalization != null)
+            {
+                // Pass the current number of lives to the translation
+                livesLocalization.StringReference.Arguments =
+                    new object[] { currentLives };
+
+                // Refresh the text using the selected language
+                livesLocalization.RefreshString();
+            }
         }
     }
+
 
     // Update is called once per frame
     void Update()
