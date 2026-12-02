@@ -19,6 +19,7 @@ public class SpawnScript : MonoBehaviour
     [SerializeField] private AudioClip spawnSound;
     [SerializeField, Range(0f, 1f)] private float spawnVolume = 1f;
 
+    private GameObject[] doubleJumpPowerUps;
     private Vector3 respawnPosition;
     private Coroutine respawnRoutine;
     private bool isRespawning;
@@ -40,6 +41,9 @@ public class SpawnScript : MonoBehaviour
 
     private void Start()
     {
+        //Find all double jumps in scene
+        doubleJumpPowerUps = GameObject.FindGameObjectsWithTag("DoubleJump");
+
         // Cache before gameplay so disabled platforms can also be restored on death.
         fallingPlatforms = FindObjectsByType<FallingPlatform>(FindObjectsInactive.Include);
         foreach (var platform in fallingPlatforms)
@@ -73,6 +77,7 @@ public class SpawnScript : MonoBehaviour
     public void KillPlayer()
     {
         if (playerObj != null && !isRespawning) BeginRespawn(respawnDelay);
+        playerObj.Loselife();
     }
 
     private void BeginRespawn(float delay)
@@ -99,6 +104,7 @@ public class SpawnScript : MonoBehaviour
         {
             spawnParticle.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             spawnParticle.transform.position = respawnPosition;
+            playerObj.transform.position = respawnPosition;
             spawnParticle.Play(true);
             float elapsed = 0f;
             while (spawnParticle != null && spawnParticle.IsAlive(true) && elapsed < maxParticleWait)
@@ -145,6 +151,14 @@ public class SpawnScript : MonoBehaviour
         playerObj.ResetForRespawn();
         playerObj.gameObject.SetActive(true);
         isRespawning = false;
+        //Bring all Double Jump power-ups back
+        foreach (GameObject powerUp in doubleJumpPowerUps)
+        {
+            if (powerUp != null)
+            {
+                powerUp.SetActive(true);
+            }
+        }
         if (spawnParticleBurst != null)
         {
             spawnParticleBurst.transform.position = respawnPosition;

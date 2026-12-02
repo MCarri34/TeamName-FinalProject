@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class StartButtonImpact : MonoBehaviour
+public class StartButtonImpact : MonoBehaviour, IDataManagement
 {
     [Header("References")]
     public Transform motionRoot;
@@ -190,5 +190,15 @@ public class StartButtonImpact : MonoBehaviour
         yield return new WaitForSecondsRealtime(blackoutDuration);
 
         SceneManager.LoadScene(gameplaySceneName);
+    }
+
+    public void SaveData(ref GameData data)
+    {
+        data.currentLevel = SceneManager.GetActiveScene().name;
+    }
+
+    public void LoadData(GameData data)
+    {
+        gameplaySceneName = data.currentLevel;
     }
 }

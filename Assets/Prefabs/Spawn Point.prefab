@@ -118,9 +118,9 @@ ParticleSystem:
       maxColor: {r: 0.42352942, g: 0, b: 0.3254902, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.5351515, g: 0.025231387, b: 0.5943396, a: 0}
-        key1: {r: 0.42352942, g: 0, b: 0.3254902, a: 1}
-        key2: {r: 0.5351515, g: 0.025231387, b: 0.5943396, a: 1}
+        key0: {r: 0.40784314, g: 0.65882355, b: 0.67058825, a: 0}
+        key1: {r: 0.40784314, g: 0.65882355, b: 0.67058825, a: 1}
+        key2: {r: 0.40784314, g: 0.65882355, b: 0.67058825, a: 1}
         key3: {r: 0, g: 0, b: 0, a: 1}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -128,7 +128,7 @@ ParticleSystem:
         key7: {r: 0, g: 0, b: 0, a: 0}
         ctime0: 0
         ctime1: 65535
-        ctime2: 30455
+        ctime2: 65535
         ctime3: 0
         ctime4: 0
         ctime5: 0
@@ -2511,8 +2511,8 @@ ParticleSystem:
       maxColor: {r: 0.49317116, g: 0, b: 0.5283019, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.4245283, g: 0, b: 0.32576618, a: 1}
-        key1: {r: 0.745283, g: 0, b: 0.7020782, a: 1}
+        key0: {r: 0.4108722, g: 0.7140886, b: 0.7283019, a: 1}
+        key1: {r: 0.42075467, g: 0.97406363, b: 1, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -4970,3 +4970,5 @@ MonoBehaviour:
   playerObj: {fileID: 0}
   spawnParticle: {fileID: 636703936509280116}
   spawnParticleBurst: {fileID: 1020092906025296756}
+  respawnDelay: 0.5
+  maxParticleWait: 3

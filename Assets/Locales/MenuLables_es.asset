@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: MenuLables_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 850dbcf5363b4e442a54fec4bcfc8776, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 26069540864
+    m_Localized: Comenzar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 532330422272
+    m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610734546944
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 640023371776
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13512107466752
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17105350926336
+    m_Localized: "C\xD3MO JUGAR\r\n\nOBJETIVO DEL JUEGO - Llega al final del nivel encontrando tu camino a trav\xE9s de las plataformas. \xA1Ten cuidado porque las plataformas desaparecen cuando comienza el juego! Las plataformas que toques se volver\xE1n visibles nuevamente. \xA1Usa esto para ayudarte a encontrar tu camino!\r\nMOVIMIENTO - Presiona A y D para moverte a la izquierda y a la derecha.\r\nSALTAR - Presiona SPACE para saltar entre plataformas.\r\nDOBLE SALTO - Recoge el poder de Doble Salto para saltar una vez m\xE1s mientras est\xE1s en el aire.\r\nPAUSAR/REANUDAR - Presiona ESC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17804881141760
+    m_Localized: EN PAUSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17973840289792
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18094640439296
+    m_Localized: "Men\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19240872419328
+    m_Localized: Felicidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554727993344
+    m_Localized: "Regresar al men\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38914634809344
+    m_Localized: "Regresar al men\xFA"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

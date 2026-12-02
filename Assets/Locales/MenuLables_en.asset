@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: MenuLables_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 850dbcf5363b4e442a54fec4bcfc8776, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 26069540864
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 532330422272
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 610734546944
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 640023371776
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13512107466752
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17105350926336
+    m_Localized: "HOW TO PLAY \n\nGAME OBJECTIVE - Reach the end of the level by finding your way through the platforms. Be careful because the platforms disappear when the game begins! Platforms you touch will become visible again. Use this to help you find your way!\n\nMOVEMENT - Press A and D to move left and right. \nJUMP - Press SPACE to jump between platforms. \nDOUBLE JUMP - Collect the Double Jump power up to jump one extra time while in the air.\n\nPAUSE/RESUME - Press ESC "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17804881141760
+    m_Localized: PAUSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17973840289792
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18094640439296
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19240872419328
+    m_Localized: Congratulations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554727993344
+    m_Localized: Return To Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38914634809344
+    m_Localized: Return To Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38343756480512
+    m_Localized: Nice Try...
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
