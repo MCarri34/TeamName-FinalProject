@@ -77,6 +77,7 @@ public class SpawnScript : MonoBehaviour
     public void KillPlayer()
     {
         if (playerObj != null && !isRespawning) BeginRespawn(respawnDelay);
+        playerObj.Loselife();
     }
 
     private void BeginRespawn(float delay)

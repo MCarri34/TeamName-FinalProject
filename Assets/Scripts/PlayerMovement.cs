@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -38,7 +40,10 @@ public class PlayerMovement : MonoBehaviour
     public float dashTimer = 0f;
     private float dashCooldownTimer = 0f;
     */
-
+    [Header("Number of Lives")]
+    public int numberOfLives = 3;
+    private int currentLives;
+    [SerializeField] private TMP_Text livesText;
 
     private PlayerState currentState = PlayerState.Idle;
     private PlayerState previousState = PlayerState.Idle;
@@ -57,6 +62,9 @@ public class PlayerMovement : MonoBehaviour
         {
             doubleJumpIcon.SetActive(false);
         }
+
+        currentLives = numberOfLives;
+        UpdateLivesText();
     }
 
     public void ResetForRespawn()
@@ -70,6 +78,31 @@ public class PlayerMovement : MonoBehaviour
         currentState = PlayerState.Idle;
         previousState = PlayerState.Idle;
         ResetDoubleJump();
+    }
+
+    public void Loselife()
+    {
+        currentLives--;
+        Debug.Log("Player lost a life. Remaining lives: " + currentLives);
+        UpdateLivesText();
+
+        if (currentLives <= 0)
+        {
+            SceneManager.LoadScene("Lose Screen");
+        }
+
+        if (currentLives > 0)
+        {
+            ResetForRespawn();
+        }
+    }
+
+    public void UpdateLivesText()
+    {
+        if (livesText != null)
+        {
+            livesText.text = "Lives: " + currentLives.ToString();
+        }
     }
 
     // Update is called once per frame
@@ -120,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
 
                 rb.AddForce(Vector2.up * doubleJumpForce, ForceMode2D.Impulse);
                 spawnJumpParticle();
-                
+
                 //One time only extra jump
                 doubleJumpAvailable = false;
 
@@ -210,15 +243,15 @@ public class PlayerMovement : MonoBehaviour
     }
 
     //Activate double jump power up
-     public void ActivateDoubleJump()
+    public void ActivateDoubleJump()
     {
-            hasDoubleJumpPowerUp = true;
-            doubleJumpAvailable = true;
+        hasDoubleJumpPowerUp = true;
+        doubleJumpAvailable = true;
 
-            if (doubleJumpIcon != null)
-            {
-                doubleJumpIcon.SetActive(true);
-            }
+        if (doubleJumpIcon != null)
+        {
+            doubleJumpIcon.SetActive(true);
+        }
     }
 
     //Detect power up
@@ -228,8 +261,8 @@ public class PlayerMovement : MonoBehaviour
         {
             ActivateDoubleJump();
 
-        //Hide power up
-        other.gameObject.SetActive(false);
+            //Hide power up
+            other.gameObject.SetActive(false);
         }
     }
 
@@ -244,7 +277,8 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    private void spawnJumpParticle(){
+    private void spawnJumpParticle()
+    {
         ParticleSystem newJumpParticle = Instantiate(jumpParticle, jumpParticleSpawn.position, jumpParticle.transform.rotation);
         newJumpParticle.Play(true);
     }
