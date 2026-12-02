@@ -59,6 +59,14 @@ MonoBehaviour:
     m_Key: endScreen.Return
     m_Metadata:
       m_Items: []
+  - m_Id: 38343756480512
+    m_Key: loseScreen.niceTry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38914634809344
+    m_Key: loseScreen.Return
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
