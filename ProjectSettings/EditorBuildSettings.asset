@@ -8,18 +8,15 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: 8df566f8b70019d4b8db254e9d423d6e
   - enabled: 0
     path: Assets/Scenes/Test.unity
     guid: c8cc235cca3065a45836d596e09b82ed
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 8df566f8b70019d4b8db254e9d423d6e
+  - enabled: 1
     path: Assets/Scenes/Tutorial.unity
     guid: 12eae9612bd0c876bb182e19bb0f16d2
-  - enabled: 0
-    path: Assets/Scenes/Falling Platform.unity
-    guid: 2506dc7fedb4a6b4ba3f0878517b9e65
   - enabled: 1
     path: Assets/Scenes/Maze.unity
     guid: 245398b0e813bd941b70fcfa000045b7
@@ -29,6 +26,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Lose Screen.unity
     guid: c08d492523b7a16429671588579346ba
+  - enabled: 1
+    path: Assets/Scenes/Win Screen.unity
+    guid: 993f92167f4ac7b40b8886e1b0daea6f
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 96db71f5a98762f4ca9ee6d46538b732, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

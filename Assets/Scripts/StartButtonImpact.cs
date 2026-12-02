@@ -26,7 +26,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
     public AudioClip impactSound;
 
     [Header("Scene")]
-    public string gameplaySceneName;
+    public string gameplaySceneName = "Tutorial";
 
 
     [Header("Scene Transition")]
@@ -94,7 +94,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
         initialLocalRotation = transform.localRotation;
         initialLocalScale = transform.localScale;
         Vector3 localRise = Vector3.up * windupRise;
-        Vector3 windupWorldOffset = 
+        Vector3 windupWorldOffset =
             transform.parent != null
             ? transform.parent.TransformVector(localRise)
             : localRise;
@@ -127,7 +127,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
             if (state.IsName("StartAttack"))
             {
                 float elapsed = Mathf.Max(0f, state.normalizedTime * state.length);
-                poseProgress = 
+                poseProgress =
                     windupDuration > 0f
                     ? Mathf.Clamp01(elapsed / windupDuration)
                     : 1f;
@@ -192,13 +192,28 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
         SceneManager.LoadScene(gameplaySceneName);
     }
 
+
     public void SaveData(ref GameData data)
     {
-        data.currentLevel = SceneManager.GetActiveScene().name;
+        // Do not overwrite saved progress from the main menu
     }
 
     public void LoadData(GameData data)
     {
-        gameplaySceneName = data.currentLevel;
+        // Start at the tutorial if there is no valid saved level
+        if (data == null ||
+            string.IsNullOrEmpty(data.currentLevel) ||
+            data.currentLevel == "MainMenu" ||
+            data.currentLevel == "Lose Screen" ||
+            data.currentLevel == "Win Screen" ||
+            !Application.CanStreamedLevelBeLoaded(data.currentLevel))
+        {
+            gameplaySceneName = "Tutorial";
+        }
+        else
+        {
+            // Continue from the player's saved level
+            gameplaySceneName = data.currentLevel;
+        }
     }
 }
