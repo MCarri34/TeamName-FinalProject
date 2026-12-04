@@ -391,7 +391,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.5
+      value: 0.75
       mode: 0
       spread: 0
       speed:
@@ -2557,7 +2557,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoalPlatform
   nextSceneName: 
-  transitionDelay: 0.5
+  transitionDelay: 0.25
   audioSource: {fileID: 0}
   goalSound: {fileID: 8300000, guid: 08d53a141f707a649a8ceef9c59a4c83, type: 3}
   goalVolume: 1

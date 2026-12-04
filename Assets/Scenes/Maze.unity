@@ -7845,6 +7845,10 @@ PrefabInstance:
       propertyPath: transitionDelay
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 3228688939250460489, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7778422962015352376, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_Name
       value: Goal
@@ -7855,7 +7859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9056216042816401475, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.8
+      value: 1.48
       objectReference: {fileID: 0}
     - target: {fileID: 9056216042816401475, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8781,11 +8785,11 @@ PrefabInstance:
       objectReference: {fileID: 1354968801}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.7
+      value: -20.81
       objectReference: {fileID: 0}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8.84
+      value: -8.91
       objectReference: {fileID: 0}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.z
