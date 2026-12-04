@@ -69,6 +69,12 @@ public class PlayerMovement : MonoBehaviour
         currentLives = numberOfLives;
         UpdateLivesText();
     }
+    
+    void OnEnable()
+    {
+        // Update the lives counter whenever the player spawns
+        UpdateLivesText();
+    }
 
     public void ResetForRespawn()
     {
@@ -100,22 +106,23 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-
     public void UpdateLivesText()
     {
         if (livesText != null)
         {
-            // Get the localization component from the lives text
             LocalizeStringEvent livesLocalization =
                 livesText.GetComponent<LocalizeStringEvent>();
 
             if (livesLocalization != null)
             {
-                // Pass the current number of lives to the translation
+                // Set the current number of lives
                 livesLocalization.StringReference.Arguments =
                     new object[] { currentLives };
 
-                // Refresh the text using the selected language
+                // Enable localization after setting the number
+                livesLocalization.enabled = true;
+
+                // Update the displayed text
                 livesLocalization.RefreshString();
             }
         }

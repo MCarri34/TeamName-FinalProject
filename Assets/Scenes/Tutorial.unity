@@ -6017,7 +6017,7 @@ SpriteRenderer:
   m_Size: {x: 20, y: 20}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &1459412508
@@ -6080,8 +6080,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Lives: 3'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8c03173e068172949b821db6f2d3c1f2, type: 2}
-  m_sharedMaterial: {fileID: 8143918551985183069, guid: 8c03173e068172949b821db6f2d3c1f2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
+  m_sharedMaterial: {fileID: -5265874060787649787, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6165,7 +6165,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1459412508}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
