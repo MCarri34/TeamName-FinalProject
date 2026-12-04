@@ -26,7 +26,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
     public AudioClip impactSound;
 
     [Header("Scene")]
-    public string gameplaySceneName;
+    public string gameplaySceneName = "Tutorial";
 
 
     [Header("Scene Transition")]
@@ -194,11 +194,13 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
 
     public void SaveData(ref GameData data)
     {
-        data.currentLevel = SceneManager.GetActiveScene().name;
+        // The menu must preserve the last gameplay level.
     }
 
     public void LoadData(GameData data)
     {
-        gameplaySceneName = data.currentLevel;
+        string savedLevel = data != null ? data.currentLevel : null;
+        gameplaySceneName = GameData.IsGameplayLevel(savedLevel) &&
+            Application.CanStreamedLevelBeLoaded(savedLevel) ? savedLevel : "Tutorial";
     }
 }

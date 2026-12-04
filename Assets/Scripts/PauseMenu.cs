@@ -48,7 +48,7 @@ public class PauseMenu : MonoBehaviour
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;
+        if (DataManager.Instance != null) DataManager.Instance.SaveGame();
         SceneManager.LoadScene("MainMenu");
-        DataManager.Instance.SaveGame();
     }
 }
