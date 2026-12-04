@@ -10147,8 +10147,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1569512537}
   m_HandleRect: {fileID: 1569512536}
   m_Direction: 2
-  m_Value: 0.9999997
-  m_Size: 0.25360423
+  m_Value: 0.99999964
+  m_Size: 0.328724
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

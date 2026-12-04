@@ -94,7 +94,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
         initialLocalRotation = transform.localRotation;
         initialLocalScale = transform.localScale;
         Vector3 localRise = Vector3.up * windupRise;
-        Vector3 windupWorldOffset = 
+        Vector3 windupWorldOffset =
             transform.parent != null
             ? transform.parent.TransformVector(localRise)
             : localRise;
@@ -127,7 +127,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
             if (state.IsName("StartAttack"))
             {
                 float elapsed = Mathf.Max(0f, state.normalizedTime * state.length);
-                poseProgress = 
+                poseProgress =
                     windupDuration > 0f
                     ? Mathf.Clamp01(elapsed / windupDuration)
                     : 1f;
@@ -191,6 +191,7 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
 
         SceneManager.LoadScene(gameplaySceneName);
     }
+
 
     public void SaveData(ref GameData data)
     {

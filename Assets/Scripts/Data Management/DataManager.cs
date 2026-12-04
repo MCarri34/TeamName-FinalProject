@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Linq;
 using System.Collections.Generic;
 using System.IO;
+using UnityEngine.SceneManagement;
 
 public class DataManager : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class DataManager : MonoBehaviour
         this.gameData = new GameData();
     }
 
+
     public void SaveGame()
     {
         foreach (IDataManagement dataManagementObject in dataManagementObjects)
@@ -47,10 +49,20 @@ public class DataManager : MonoBehaviour
             dataManagementObject.SaveData(ref gameData);
         }
 
+        // Get the current scene
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        // Only save progress in gameplay scenes
+        if (GameData.IsGameplayLevel(currentScene))
+        {
+            gameData.currentLevel = currentScene;
+        }
+
         dataHandler.Save(gameData);
 
         Debug.Log("saved game data");
     }
+
 
     public void LoadGame()
     {

@@ -651,6 +651,7 @@ GameObject:
   - component: {fileID: 156069089}
   - component: {fileID: 156069091}
   - component: {fileID: 156069090}
+  - component: {fileID: 156069092}
   m_Layer: 5
   m_Name: Lives
   m_TagString: Untagged
@@ -777,6 +778,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 156069088}
   m_CullTransparentMesh: 1
+--- !u!114 &156069092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156069088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:850dbcf5363b4e442a54fec4bcfc8776
+    m_TableEntryReference:
+      m_KeyId: 155127404679168
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 156069090}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &229832274
 GameObject:
   m_ObjectHideFlags: 0
@@ -1416,7 +1457,7 @@ RectTransform:
   m_GameObject: {fileID: 303103921}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.6375, y: 0.82501, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1858520354}
@@ -1709,7 +1750,7 @@ SpriteRenderer:
   m_Size: {x: 20, y: 20}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
 --- !u!1 &364724016
@@ -4642,7 +4683,7 @@ Transform:
   m_GameObject: {fileID: 1083935348}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 2.69, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5732,7 +5773,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 9.5
+      value: 12
       mode: 0
       spread: 0
       speed:
@@ -7793,8 +7834,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2303838431751206785, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 1354968803}
+    - target: {fileID: 2303838431751206785, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: nextSceneName
       value: Falling Platform Ryle Test
+      objectReference: {fileID: 0}
+    - target: {fileID: 2303838431751206785, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
+      propertyPath: transitionDelay
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3228688939250460489, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7778422962015352376, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_Name
@@ -7802,11 +7855,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9056216042816401475, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 25.5
+      value: 25.29
       objectReference: {fileID: 0}
     - target: {fileID: 9056216042816401475, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.34
+      value: 1.48
       objectReference: {fileID: 0}
     - target: {fileID: 9056216042816401475, guid: 1dc3183885d2fa74a84a36fa95886b36, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8737,14 +8790,14 @@ PrefabInstance:
     - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: spawnAudioSource
       value: 
-      objectReference: {fileID: 1931859884}
+      objectReference: {fileID: 1354968803}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -20.7
+      value: -20.81
       objectReference: {fileID: 0}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -8.84
+      value: -8.91
       objectReference: {fileID: 0}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9073,7 +9126,7 @@ MonoBehaviour:
   player: {fileID: 1354968800}
   overviewCenter: {fileID: 1083935349}
   normalSize: 3
-  overviewSize: 10
+  overviewSize: 13.3
   moveSpeed: 5
   zoomSpeed: 4
   showingOverview: 0
@@ -9443,6 +9496,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61be63fd4ea4d46bea72de93f0bc7fc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+--- !u!82 &1354968803 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2299965679336490736, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
+  m_PrefabInstance: {fileID: 1007435690585702265}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1400962195
 GameObject:
   m_ObjectHideFlags: 0
@@ -10538,7 +10596,7 @@ PrefabInstance:
     - target: {fileID: 1480579953495353839, guid: 8f05268d5a230e843ade026fd996a322, type: 3}
       propertyPath: audioSource
       value: 
-      objectReference: {fileID: 1931859884}
+      objectReference: {fileID: 1354968803}
     - target: {fileID: 1480579953495353839, guid: 8f05268d5a230e843ade026fd996a322, type: 3}
       propertyPath: cameraFollow
       value: 
@@ -12659,11 +12717,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!82 &1931859884 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 2299965679336490736, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
-  m_PrefabInstance: {fileID: 1007435690585702265}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1941578329
 GameObject:
   m_ObjectHideFlags: 0
