@@ -2429,8 +2429,15 @@ MonoBehaviour:
   fallingGravity: 2
   revealParticle: {fileID: 7448897759140805530}
   audioSource: {fileID: 0}
-  fallSound: {fileID: 0}
+  fallSound: {fileID: 8300000, guid: 0e44adcd58eae0448bda1433ea2f24bf, type: 3}
   fallVolume: 1
+  crackSound: {fileID: 8300000, guid: a44661ed3c358504588f2f085a0b928f, type: 3}
+  urgentCrackSound: {fileID: 8300000, guid: 5b1d36545c8a7d849a8d30ffa785ea9e, type: 3}
+  urgentRemainingFraction: 0.35
+  crackWaitRange: {x: 0.15, y: 0.5}
+  urgentCrackWaitRange: {x: 0.03, y: 0.15}
+  crackVolume: 0.45
+  urgentCrackVolume: 0.7
 --- !u!50 &1376533974719915040
 Rigidbody2D:
   serializedVersion: 5

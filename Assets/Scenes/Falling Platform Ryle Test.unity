@@ -2457,6 +2457,22 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Ground
       objectReference: {fileID: 0}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: fallSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e44adcd58eae0448bda1433ea2f24bf, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: crackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a44661ed3c358504588f2f085a0b928f, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 2043125327}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: urgentCrackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b1d36545c8a7d849a8d30ffa785ea9e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2027702723117343029, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
@@ -5545,9 +5561,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 0e44adcd58eae0448bda1433ea2f24bf, type: 3}
     - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: crackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a44661ed3c358504588f2f085a0b928f, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: audioSource
       value: 
       objectReference: {fileID: 2043125327}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: urgentCrackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b1d36545c8a7d849a8d30ffa785ea9e, type: 3}
     - target: {fileID: 7448897759140805530, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
       propertyPath: playOnAwake
       value: 0
@@ -5932,6 +5956,22 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Ground
       objectReference: {fileID: 0}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: fallSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e44adcd58eae0448bda1433ea2f24bf, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: crackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a44661ed3c358504588f2f085a0b928f, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 2043125327}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: urgentCrackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b1d36545c8a7d849a8d30ffa785ea9e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2027702723117343029, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
@@ -6583,6 +6623,22 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Ground
       objectReference: {fileID: 0}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: fallSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e44adcd58eae0448bda1433ea2f24bf, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: crackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a44661ed3c358504588f2f085a0b928f, type: 3}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: audioSource
+      value: 
+      objectReference: {fileID: 2043125327}
+    - target: {fileID: 6892868310181533663, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
+      propertyPath: urgentCrackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5b1d36545c8a7d849a8d30ffa785ea9e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2027702723117343029, guid: 5c14593767e88f54389dfa24c5f0a0e7, type: 3}
@@ -6634,6 +6690,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 69299979033624292, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
+      propertyPath: jumpStartClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0272418dfa7a51b46b92b98c584e2633, type: 3}
     - target: {fileID: 5119519228129529482, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
       propertyPath: livesText
       value: 
@@ -6867,7 +6927,7 @@ PrefabInstance:
     - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: spawnSound
       value: 
-      objectReference: {fileID: 8300000, guid: d6079343b3bda7e4397bc776a50cd7bc, type: 3}
+      objectReference: {fileID: 8300000, guid: a598d20255d59614290699a96dab74fc, type: 3}
     - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: spawnAudioSource
       value: 

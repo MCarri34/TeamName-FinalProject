@@ -53,9 +53,7 @@ public class DataManager : MonoBehaviour
         string currentScene = SceneManager.GetActiveScene().name;
 
         // Only save progress in gameplay scenes
-        if (currentScene == "Tutorial" ||
-            currentScene == "Maze" ||
-            currentScene == "Falling Platform Ryle Test")
+        if (GameData.IsGameplayLevel(currentScene))
         {
             gameData.currentLevel = currentScene;
         }
@@ -76,6 +74,10 @@ public class DataManager : MonoBehaviour
             NewGame();
         }
 
+        // Older saves may contain menu/result scenes instead of playable progress.
+        if (!GameData.IsGameplayLevel(gameData.currentLevel))
+            gameData.currentLevel = "Tutorial";
+
         foreach (IDataManagement dataManagementObject in dataManagementObjects)
         {
             dataManagementObject.LoadData(gameData);
@@ -92,8 +94,7 @@ public class DataManager : MonoBehaviour
 
     private List<IDataManagement> FindAllDataManagementObjects()
     {
-        IEnumerable<IDataManagement> dataManagementObjects = FindObjectsOfType<MonoBehaviour>()
-            .OfType<IDataManagement>();
+        IEnumerable<IDataManagement> dataManagementObjects = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude).OfType<IDataManagement>();
 
         return new List<IDataManagement>(dataManagementObjects);
     }

@@ -195,25 +195,13 @@ public class StartButtonImpact : MonoBehaviour, IDataManagement
 
     public void SaveData(ref GameData data)
     {
-        // Do not overwrite saved progress from the main menu
+        // The menu must preserve the last gameplay level.
     }
 
     public void LoadData(GameData data)
     {
-        // Start at the tutorial if there is no valid saved level
-        if (data == null ||
-            string.IsNullOrEmpty(data.currentLevel) ||
-            data.currentLevel == "MainMenu" ||
-            data.currentLevel == "Lose Screen" ||
-            data.currentLevel == "Win Screen" ||
-            !Application.CanStreamedLevelBeLoaded(data.currentLevel))
-        {
-            gameplaySceneName = "Tutorial";
-        }
-        else
-        {
-            // Continue from the player's saved level
-            gameplaySceneName = data.currentLevel;
-        }
+        string savedLevel = data != null ? data.currentLevel : null;
+        gameplaySceneName = GameData.IsGameplayLevel(savedLevel) &&
+            Application.CanStreamedLevelBeLoaded(savedLevel) ? savedLevel : "Tutorial";
     }
 }

@@ -8783,6 +8783,14 @@ PrefabInstance:
       propertyPath: playerObj
       value: 
       objectReference: {fileID: 1354968801}
+    - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
+      propertyPath: spawnSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a598d20255d59614290699a96dab74fc, type: 3}
+    - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
+      propertyPath: spawnAudioSource
+      value: 
+      objectReference: {fileID: 1354968803}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -20.81
@@ -13599,6 +13607,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 69299979033624292, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
+      propertyPath: jumpStartClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0272418dfa7a51b46b92b98c584e2633, type: 3}
     - target: {fileID: 5119519228129529482, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
       propertyPath: livesText
       value: 

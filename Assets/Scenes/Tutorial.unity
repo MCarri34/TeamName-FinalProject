@@ -1031,8 +1031,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "HOW TO PLAY \n\nGAME OBJECTIVE - Reach the end of the level by finding your way through the platforms. Be careful because the platforms disappear when the game begins! Platforms you touch will become visible again. Use this to help you find your way!\n\nMOVEMENT - Press A and D to move left and right. \nJUMP - Press SPACE to jump between platforms. \nDOUBLE JUMP - Collect the Double Jump power up to jump one extra time while in the air.\n\nPAUSE/RESUME - Press ESC "
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8c03173e068172949b821db6f2d3c1f2, type: 2}
-  m_sharedMaterial: {fileID: 8143918551985183069, guid: 8c03173e068172949b821db6f2d3c1f2, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
+  m_sharedMaterial: {fileID: 1364360201199283456, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1197,6 +1197,14 @@ PrefabInstance:
       propertyPath: playerObj
       value: 
       objectReference: {fileID: 532849896}
+    - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
+      propertyPath: spawnSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a598d20255d59614290699a96dab74fc, type: 3}
+    - target: {fileID: 6806323680678929823, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
+      propertyPath: spawnAudioSource
+      value: 
+      objectReference: {fileID: 532849901}
     - target: {fileID: 7661422864871881040, guid: eeeb5959995dd96aa8c6ce97763b95c3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.3
@@ -1323,7 +1331,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Resume
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
   m_sharedMaterial: {fileID: -5265874060787649787, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1390,7 +1398,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &547151582
@@ -1501,7 +1509,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: Menu
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
   m_sharedMaterial: {fileID: -5265874060787649787, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -1568,7 +1576,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &602968005
@@ -1897,6 +1905,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 69299979033624292, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
+      propertyPath: jumpStartClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0272418dfa7a51b46b92b98c584e2633, type: 3}
     - target: {fileID: 5119519228129529482, guid: 2c65f066fc0250949b066427d0d6e3dd, type: 3}
       propertyPath: livesText
       value: 
@@ -6246,8 +6258,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PAUSED
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
-  m_sharedMaterial: {fileID: -5265874060787649787, guid: cf01febe35b34c14892883f1d6172ef6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
+  m_sharedMaterial: {fileID: 1364360201199283456, guid: 5ed6dfb8ac1619749bac2510ace8b495, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

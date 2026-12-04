@@ -12,7 +12,8 @@ public class GameManager : MonoBehaviour, IDataManagement
 
     public void SaveData(ref GameData data)
     {
-        data.currentLevel = SceneManager.GetActiveScene().name;
+        string sceneName = SceneManager.GetActiveScene().name;
+        if (GameData.IsGameplayLevel(sceneName)) data.currentLevel = sceneName;
     }
 
     public void LoadData(GameData data)
