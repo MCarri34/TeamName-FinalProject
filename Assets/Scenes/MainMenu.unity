@@ -9807,7 +9807,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=36>DEVELOPED BY</size>\n<size=30>Team Name</size>\n\nCliff Jiang \nKeith Kida\nMichael Carrillo\nRyle Buaquina\nTiffany Caballero\n\n<size=36>ART & UI</size>\n\n<size=30>Pixel UI Pack</size>\nKenney Vleugels & Lynn Evers\n\n<size=30>2D Space Kit</size>\nBrett Gregory\n\n\n<size=36>FONTS</size>\n\n<size=30>Fusion Pixel Font</size>\nTakWolf\n\n\n<size=36>AUDIO</size>\n\n<size=30>Sound Effects from Freesound</size>\nunfa\nmirandaer\nmax2587\nJaz_the_MAN_2\n\n<size=30>Sound Effects from Pixabay</size>\nLordSonny\n\n<size=30>Sound Effects from SFXMint</size>\nSlow Spreading Glass Cracking 48\nUnder Pressure Glass Cracking 55\nCC0 1.0\n\n<size=30>Original Sound Effects & Audio Editing</size>\nCliff Jiang\n\n\n<size=36>MADE WITH</size>\n\nUnity\nTextMesh Pro\n\n\n<size=36>THANK YOU FOR PLAYING!</size>"
+  m_text: "<size=36>DEVELOPED BY</size>\n<size=30>Team Name</size>\n\nCliff Jiang \nKeith Kida\nMichael Carrillo\nRyle Buaquina\nTiffany Caballero\n\n<size=36>ART & UI</size>\n\n<size=30>Pixel UI Pack</size>\nKenney Vleugels & Lynn Evers\n\n<size=30>2D Space Kit</size>\nBrett Gregory\n\n<size=30>Pixel Art Shader</size>\nSunny Valley Studio\n\n\n<size=36>FONTS</size>\n\n<size=30>Fusion Pixel Font</size>\nTakWolf\n\n\n<size=36>AUDIO</size>\n\n<size=30>Sound Effects from Freesound</size>\nunfa\nmirandaer\nmax2587\nJaz_the_MAN_2\n\n<size=30>Sound Effects from Pixabay</size>\nLordSonny\n\n<size=30>Sound Effects from SFXMint</size>\nSlow Spreading Glass Cracking 48\nUnder Pressure Glass Cracking 55\nCC0 1.0\n\n<size=30>Original Sound Effects & Audio Editing</size>\nCliff Jiang\n\n\n<size=36>MADE WITH</size>\n\nUnity\nTextMesh Pro\n\n\n<size=36>THANK YOU FOR PLAYING!</size>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d76bc03c5d892b4dab9c586a87048da, type: 2}
   m_sharedMaterial: {fileID: -8253094083774697566, guid: 4d76bc03c5d892b4dab9c586a87048da, type: 2}
@@ -10762,7 +10762,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 16.099983, y: -15.30002}
+  m_AnchoredPosition: {x: 16.099976, y: -15.300049}
   m_SizeDelta: {x: 30, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1975033953
