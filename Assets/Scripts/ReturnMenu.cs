@@ -17,6 +17,7 @@ public class ReturnMenu : MonoBehaviour
 
     public void ReturnToMenu()
     {
+        DataManager.Instance.SaveGame();
         SceneManager.LoadScene("MainMenu");
     }
 }
