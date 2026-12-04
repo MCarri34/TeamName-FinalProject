@@ -11,6 +11,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GameObject doubleJumpIcon;
     [SerializeField] private ParticleSystem jumpParticle;
     [SerializeField] private Transform jumpParticleSpawn;
+    [SerializeField] private Transform landingParticleSpawn;
+    [SerializeField] private ParticleSystem landingParticle;
     public enum PlayerState
     {
         Idle,
@@ -233,7 +235,8 @@ public class PlayerMovement : MonoBehaviour
 
                     // Remember which platform we landed on
                     currentGround = collision.gameObject;
-
+                    
+                    spawnLandParticle();
                     // Play the piano sound when landing
                     if (playerAudio != null)
                     {
@@ -296,5 +299,11 @@ public class PlayerMovement : MonoBehaviour
     {
         ParticleSystem newJumpParticle = Instantiate(jumpParticle, jumpParticleSpawn.position, jumpParticle.transform.rotation);
         newJumpParticle.Play(true);
+    }
+
+    private void spawnLandParticle()
+    {
+        ParticleSystem newLandParticle = Instantiate(landingParticle, landingParticleSpawn.position, landingParticle.transform.rotation);
+        newLandParticle.Play(true);
     }
 }
